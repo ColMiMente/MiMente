@@ -1,0 +1,58 @@
+<div id="route-progress" aria-hidden="true" transition:persist></div>
+
+<script is:inline>
+  if (!window.__MiMenteOnlineRouteProgressInit) {
+    window.__MiMenteOnlineRouteProgressInit = true;
+
+    const progress = document.getElementById('route-progress');
+
+    if (progress) {
+      let hideTimer;
+
+      const start = () => {
+        window.clearTimeout(hideTimer);
+        progress.classList.add('is-active');
+      };
+
+      const stop = () => {
+        progress.classList.add('is-complete');
+        hideTimer = window.setTimeout(() => {
+          progress.classList.remove('is-active', 'is-complete');
+        }, 180);
+      };
+
+      document.addEventListener('astro:before-preparation', start);
+      document.addEventListener('astro:after-preparation', stop);
+      document.addEventListener('astro:page-load', stop);
+    }
+  }
+</script>
+
+<style>
+  #route-progress {
+    position: fixed;
+    inset: 0 auto auto 0;
+    z-index: 100;
+    height: 3px;
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: left;
+    opacity: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(59, 130, 246, 0.95), rgba(34, 211, 238, 0.95));
+    box-shadow: 0 0 24px rgba(34, 211, 238, 0.35);
+    transition:
+      transform 0.28s ease,
+      opacity 0.18s ease;
+  }
+
+  #route-progress.is-active {
+    opacity: 1;
+    transform: scaleX(0.72);
+  }
+
+  #route-progress.is-complete {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+ </style>

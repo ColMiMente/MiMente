@@ -1,0 +1,101 @@
+---
+/**
+ * PageHeader Component (Astro)
+ * Versión sin JavaScript para optimizar el rendimiento
+ */
+interface Breadcrumb {
+  label: string;
+  href?: string;
+}
+
+interface BadgeConfig {
+  text: string;
+  variant?: "default" | "secondary" | "outline" | "success" | "warning" | "destructive" | "primary";
+}
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  badge?: string | BadgeConfig;
+  icon?: string;
+  breadcrumbs?: Breadcrumb[];
+  class?: string;
+}
+
+const { title, subtitle, badge, icon, breadcrumbs, class: className } = Astro.props;
+
+function getBadgeConfig(): BadgeConfig | null {
+  if (!badge) return null;
+  if (typeof badge === "string") return { text: badge, variant: "default" };
+  return badge;
+}
+
+const badgeConfig = getBadgeConfig();
+
+const badgeVariantClasses: Record<string, string> = {
+  default: "bg-dark-700/80 text-dark-200 border border-dark-600/50",
+  secondary: "bg-dark-800/80 text-dark-300 border border-dark-700/50",
+  outline: "bg-transparent text-dark-300 border border-dark-600",
+  success: "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30",
+  warning: "bg-amber-500/20 text-amber-400 border border-amber-500/30",
+  destructive: "bg-red-500/20 text-red-400 border border-red-500/30",
+  primary: "bg-primary-500/20 text-primary-400 border border-primary-500/30",
+};
+---
+
+<div class:list={["mb-4 md:mb-6 lg:mb-8 animate-fade-in", className]}>
+  {breadcrumbs && breadcrumbs.length > 0 && (
+    <nav class="flex items-center gap-2 text-sm text-dark-500 mb-1 md:mb-4" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-dark-300 transition-colors">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
+          />
+        </svg>
+      </a>
+      {breadcrumbs.map((crumb) => (
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-dark-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+          {crumb.href ? (
+            <a href={crumb.href} class="hover:text-dark-300 transition-colors">
+              {crumb.label}
+            </a>
+          ) : (
+            <span class="text-dark-300">{crumb.label}</span>
+          )}
+        </div>
+      ))}
+    </nav>
+  )}
+
+  <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-4">
+    <div>
+      <div class="flex items-center gap-2 sm:gap-3 mb-1 sm:mb-2">
+        {icon && (
+          <span class="text-2xl sm:text-3xl animate-float" style="animation-delay: 0.1s">
+            {icon}
+          </span>
+        )}
+        <h1 class="text-xl sm:text-3xl font-display font-bold text-dark-100">{title}</h1>
+        {badgeConfig && (
+          <span class:list={[
+            "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold",
+            badgeVariantClasses[badgeConfig.variant || "default"]
+          ]}>
+            {badgeConfig.text}
+          </span>
+        )}
+      </div>
+      {subtitle && <p class="text-dark-400 max-w-2xl hidden sm:block text-sm sm:text-base">{subtitle}</p>}
+    </div>
+
+    <div class="flex items-center gap-2 flex-shrink-0">
+      <slot name="actions" />
+    </div>
+  </div>
+</div>

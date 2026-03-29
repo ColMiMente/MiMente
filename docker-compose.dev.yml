@@ -1,0 +1,72 @@
+# docker-compose.dev.yml
+# ========================================
+# MODO DESARROLLO - Hot Reload habilitado
+# ========================================
+# Uso: docker-compose -f docker-compose.dev.yml up -d --build
+#
+# Este archivo está optimizado para desarrollo local con:
+# - Hot reload para todos los servicios
+# - Volúmenes montados para cambios en tiempo real
+# - Vite dev server con HMR
+
+services:
+  # 1. WORKER PYTHON (IA & Descargas)
+  worker-py:
+    build: ./apps/worker-py
+    restart: always
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./apps/worker-py/models:/root/.cache/huggingface
+      - ./apps/worker-py/cookies:/app/cookies
+      - ./apps/worker-py/app:/app/app # Hot-reload para desarrollo
+    env_file: ${ENV_FILE:-.env}
+    environment:
+      - PYTHONUNBUFFERED=1
+    networks:
+      - dev-network
+
+  # 2. API ORCHESTRATOR (Bun + Elysia)
+  api-bun:
+    build: ./apps/api-bun
+    restart: always
+    environment:
+      - WORKER_URL=http://worker-py:8000
+      - NODE_TLS_REJECT_UNAUTHORIZED=0
+    env_file: ${ENV_FILE:-.env}
+    volumes:
+      - ./apps/api-bun:/app
+      - /app/node_modules
+    command: sh -c "bun install && bun run dev"
+    depends_on:
+      - worker-py
+    networks:
+      - dev-network
+
+  # 3. FRONTEND (Astro) - MODO DESARROLLO
+  web:
+    image: oven/bun:1
+    working_dir: /app
+    restart: always
+    ports:
+      # FRONTEND_PORT permite separar prod (4321) de test (4322) con --project-name + --env-file
+      - "${FRONTEND_PORT:-4321}:4321"
+    environment:
+      # En desarrollo, Vite proxy hace el routing via astro.config.mjs
+      # API_INTERNAL_URL se usa por el proxy de Astro (para SSR endpoints)
+      - API_INTERNAL_URL=http://api-bun:3000
+    env_file: ${ENV_FILE:-.env}
+    volumes:
+      # Montar código fuente para hot-reload
+      - ./apps/web:/app
+    # Sobrescribir CMD para usar dev server con Vite
+    command: sh -c "bun install && bun run dev --host"
+    depends_on:
+      - api-bun
+    networks:
+      - dev-network
+
+# Red aislada para desarrollo
+networks:
+  dev-network:
+    driver: bridge

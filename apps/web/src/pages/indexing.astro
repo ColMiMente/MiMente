@@ -1,0 +1,28 @@
+---
+/**
+ * Indexing Page - Optimizada con componentes Astro
+ */
+import AppLayout from '../layouts/AppLayout.astro';
+import { IndexingDashboard } from '@views/indexing';
+import PageHeader from '../components/ui/PageHeader.astro';
+---
+
+<AppLayout 
+  title="Indexación Vectorial - Mi Mente Online 🧠" 
+  description="Gestiona la indexación semántica de tu contenido"
+  showSidebar={false}
+>
+  <!-- Page Header (Static - No JS) -->
+  <Fragment slot="header">
+    <PageHeader
+      title="Motor de Búsqueda Semántica"
+      subtitle="Indexa tu contenido de Notion para búsqueda vectorial con IA. Mucho más rápido y preciso que la búsqueda directa."
+      icon="🔮"
+    />
+  </Fragment>
+
+  <!-- Main Content (Interactive - needs JS) -->
+  <Fragment slot="main">
+    <IndexingDashboard client:load />
+  </Fragment>
+</AppLayout>

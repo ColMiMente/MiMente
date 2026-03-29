@@ -1,0 +1,8 @@
+---
+import AuthLayout from '../layouts/AuthLayout.astro';
+import { AuthForm } from '../views/auth/ui/AuthForm';
+---
+
+<AuthLayout title="Iniciar Sesión - Mi Mente Online 🧠" description="Accede a tu segundo cerebro">
+  <AuthForm client:load mode="login" />
+</AuthLayout>

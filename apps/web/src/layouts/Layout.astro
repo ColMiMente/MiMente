@@ -1,0 +1,49 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import { Toaster } from '../components/ui/Sonner';
+import RouteProgress from '../components/RouteProgress.astro';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  transition?: boolean;
+}
+
+const { 
+  title = 'Mi Mente Online 🧠', 
+  description = 'Tu segundo cerebro digital potenciado por IA',
+  transition = true
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0f172a" />
+    
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f172a'/%3E%3Cpath d='M20 25c0-6 4.8-11 10.8-11H33c6.2 0 11.2 5.2 11.2 11.5 0 4.5-2.6 8.4-6.4 10.2 4.4 1.8 7.4 6.1 7.4 11.1V50H35v-2.8c0-4.3-3.3-7.7-7.5-7.7H24V50H14V25h6z' fill='%2338bdf8'/%3E%3C/svg%3E" />
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    
+    <title>{title}</title>
+    
+    {transition && <ClientRouter fallback="animate" />}
+  </head>
+  <body class="min-h-screen">
+    <RouteProgress />
+    <slot />
+    <Toaster client:idle />
+  </body>
+</html>

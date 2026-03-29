@@ -1,0 +1,52 @@
+---
+/**
+ * Dashboard Page - Optimizada con componentes Astro
+ */
+import AppLayout from '../layouts/AppLayout.astro';
+import { EnhancedDashboard } from '@views/dashboard';
+import { AiProviderCard } from '@views/dashboard';
+import PageHeader from '../components/ui/PageHeader.astro';
+import TipsCard from '../components/ui/TipsCard.astro';
+import QuickActions from '../components/ui/QuickActions.astro';
+---
+
+<AppLayout 
+  title="Dashboard - Mi Mente Online 🧠" 
+  description="Procesa y organiza contenido multimedia con IA"
+>
+  <!-- Page Header (Static - No JS) -->
+  <Fragment slot="header">
+    <PageHeader
+      title="Dashboard"
+      subtitle="Procesa videos de YouTube y guardalos en tu segundo cerebro."
+      icon="📥"
+    />
+  </Fragment>
+
+  <!-- Main Content (Interactive - needs JS) -->
+  <Fragment slot="main">
+    <EnhancedDashboard client:idle />
+  </Fragment>
+
+  <!-- Sidebar (Static - No JS) -->
+  <Fragment slot="sidebar">
+    <AiProviderCard client:idle />
+
+    <TipsCard 
+      tips={[
+        "Los videos más largos tardan más en procesarse",
+        "La transcripción funciona mejor en español e inglés",
+        "Configura tu Notion para organizar mejor las notas",
+        "Usa el prompt personalizado para instrucciones específicas"
+      ]}
+    />
+
+    <QuickActions
+      actions={[
+        { icon: "💬", label: "Chat con tu cerebro", href: "/chat" },
+        { icon: "🔮", label: "Indexación semántica", href: "/indexing" },
+        { icon: "📂", label: "Gestionar categorías", href: "/categories" }
+      ]}
+    />
+  </Fragment>
+</AppLayout>

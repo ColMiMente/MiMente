@@ -1,0 +1,46 @@
+---
+/**
+ * TipsCard Component (Astro)
+ * Versión sin JavaScript para optimizar el rendimiento
+ */
+interface TipItem {
+  text: string;
+  color?: string;
+}
+
+interface Props {
+  icon?: string;
+  title?: string;
+  tips: (string | TipItem)[];
+}
+
+const { icon = '💡', title = 'Tips', tips } = Astro.props;
+
+const normalizedTips = tips.map(t => typeof t === 'string' ? { text: t } : t);
+---
+
+<div class="card overflow-hidden border-dark-800/30">
+  <div class="p-4 md:p-5 lg:p-6">
+    <h3 class="text-xs font-bold text-dark-400 uppercase tracking-[0.15em] mb-5 flex items-center gap-2.5">
+      <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-primary-500/10 text-primary-400 text-lg shadow-inner">
+        {icon}
+      </span>
+      {title}
+    </h3>
+    <div class="pl-1">
+      <ul class="space-y-4 text-sm text-dark-400">
+        {normalizedTips.map((tip) => (
+          <li class="flex items-start gap-3 group">
+            <span 
+              class:list={[
+                "flex-shrink-0 w-1.5 h-1.5 rounded-full mt-1.5 transition-all group-hover:scale-150",
+                tip.color || 'bg-primary-500 shadow-[0_0_8px_rgba(139,92,246,0.5)]'
+              ]}
+            />
+            <span class="leading-relaxed group-hover:text-dark-200 transition-colors">{tip.text}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</div>

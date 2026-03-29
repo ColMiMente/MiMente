@@ -1,0 +1,62 @@
+services:
+  # 1. WORKER PYTHON (IA & Descargas)
+  worker-py:
+    build: ./apps/worker-py
+    restart: always
+    volumes:
+      - ./apps/worker-py/models:/root/.cache/huggingface
+      - ./apps/worker-py/cookies:/app/cookies
+      - ./apps/worker-py/app:/app/app # Hot-reload para desarrollo
+    env_file: .env
+    environment:
+      - PYTHONUNBUFFERED=1
+    networks:
+      - coolify
+
+  # 2. API ORCHESTRATOR (Bun + Elysia)
+  api-bun:
+    build: ./apps/api-bun
+    restart: always
+    environment:
+      - WORKER_URL=http://worker-py:8000
+    env_file: .env
+    depends_on:
+      - worker-py
+    networks:
+      - coolify
+
+  # 3. FRONTEND (Astro) - MODO PRODUCCIÓN
+  # ⚠️ Para desarrollo local usa: docker-compose.dev.yml
+  web:
+    build:
+      context: ./apps/web
+      args:
+        # Variables PUBLIC_* necesarias en BUILD TIME para Astro
+        PUBLIC_SUPABASE_URL: ${PUBLIC_SUPABASE_URL}
+        PUBLIC_SUPABASE_ANON_KEY: ${PUBLIC_SUPABASE_ANON_KEY}
+    restart: always
+    ports:
+      # FRONTEND_PORT permite separar prod (4321) de test (4322) con --project-name + --env-file
+      - "${FRONTEND_PORT:-4321}:4321"
+    environment:
+      # API_INTERNAL_URL: El proxy de Astro redirige /api/* a este destino
+      - API_INTERNAL_URL=http://api-bun:3000
+      - NODE_ENV=production
+    env_file: .env
+    # ❌ NO usar volumes en producción (rompe la build optimizada)
+    # ❌ NO usar command (usar CMD del Dockerfile)
+    depends_on:
+      - api-bun
+    networks:
+      - coolify
+
+  # -------------------------------------------------------
+  # ⚠️ Entornos + Tunnel gestionados centralmente por mis-proyectos.
+  # Este proyecto no expone webhook-listener propio.
+  # -------------------------------------------------------
+
+# Red interna privada
+networks:
+  # Usamos la red predefinida de Coolify para que el proxy (Traefik) llegue a los contenedores
+  coolify:
+    driver: bridge # Force local bridge network instead of external for local testing if needed, or remove external: true if not using coolify pre-existing net

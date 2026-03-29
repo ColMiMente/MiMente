@@ -1,0 +1,32 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import { SettingsEditor, NotionIntegration } from '@views/settings';
+import PageHeader from '../components/ui/PageHeader.astro';
+---
+
+<AppLayout 
+  title="Settings - Mi Mente Online 🧠" 
+  description="Configuraciones globales del sistema"
+  showSidebar={false}
+>
+  <!-- Page Header (Static - No JS) -->
+  <Fragment slot="header">
+    <PageHeader
+      title="Configuración"
+      subtitle="Gestiona variables globales, prompts y parámetros del sistema."
+      icon="⚙️"
+    />
+  </Fragment>
+
+  <!-- Main Content (Interactive - needs JS, client:only for SSR-incompatible localStorage) -->
+  <Fragment slot="main">
+    <div class="space-y-8">
+      <NotionIntegration client:only="react" />
+      <div class="flex items-center gap-4 my-8">
+        <div class="flex-1 h-px bg-gradient-to-r from-transparent via-dark-600 to-transparent" />
+        <div class="flex-1 h-px bg-gradient-to-r from-transparent via-dark-600 to-transparent" />
+      </div>
+      <SettingsEditor client:only="react" />
+    </div>
+  </Fragment>
+</AppLayout>

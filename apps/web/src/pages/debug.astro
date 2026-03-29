@@ -1,0 +1,12 @@
+---
+/**
+ * 🔧 Debug Page - Centro de Pruebas de Mi Mente Online
+ * Página de diagnóstico y testing para todas las funcionalidades del proyecto
+ */
+import Layout from '../layouts/Layout.astro';
+import { DebugDashboard } from '@views/debug';
+---
+
+<Layout title="Debug Dashboard | Mi Mente Online 🧠" description="Centro de pruebas y diagnóstico para todas las funcionalidades">
+  <DebugDashboard client:idle />
+</Layout>

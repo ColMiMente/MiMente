@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "lib": ["ES2022"],
+    "moduleResolution": "bundler",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "types": ["vitest/globals", "bun-types"],
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./apps/api-bun/src/*"],
+      "@/domain/*": ["./apps/api-bun/src/domain/*"],
+      "@/application/*": ["./apps/api-bun/src/application/*"],
+      "@/infrastructure/*": ["./apps/api-bun/src/infrastructure/*"]
+    }
+  },
+  "include": [
+    "apps/api-bun/src/**/*.ts",
+    "test/**/*.ts"
+  ],
+  "exclude": ["node_modules", "dist"]
+}

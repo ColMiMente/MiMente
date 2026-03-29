@@ -1,0 +1,8 @@
+---
+import AuthLayout from '../layouts/AuthLayout.astro';
+import { AuthForm } from '../views/auth/ui/AuthForm';
+---
+
+<AuthLayout title="Registrarse - Mi Mente Online 🧠" description="Crea tu cuenta y comienza a organizar tu conocimiento">
+  <AuthForm client:load mode="register" />
+</AuthLayout>

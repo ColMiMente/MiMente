@@ -1,0 +1,28 @@
+{
+  "name": "mi-mente",
+  "version": "1.0.0",
+  "description": "> **Tu \"Segundo Cerebro\" automatizado.** > Ingesta contenido multimedia, procésalo con IA local, y consúltalo inteligentemente.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "test"
+  },
+  "scripts": {
+    "test:all:dev": "./scripts/run-all-tests-dev.sh"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jetezz/mi-mente.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/jetezz/mi-mente/issues"
+  },
+  "homepage": "https://github.com/jetezz/mi-mente#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "@types/node": "^25.5.0"
+  }
+}

@@ -1,0 +1,55 @@
+---
+import { UserMenu } from './UserMenu';
+import { fade } from 'astro:transitions';
+import { Navigation } from './Navigation';
+
+export interface Props {
+  showDashboardLink?: boolean;
+  currentPath?: string;
+}
+
+const { showDashboardLink = true, currentPath = '/' } = Astro.props;
+
+
+---
+
+<header 
+  class="sticky top-0 z-50 bg-dark-950/90 backdrop-blur-2xl border-b border-dark-800/60"
+  transition:name="main-header"
+  transition:persist
+>
+  <div class="px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16">
+    <div class="flex items-center justify-between h-16">
+      <!-- Left: Logo + Navigation -->
+      <div class="flex items-center gap-2 sm:gap-4 overflow-visible">
+        <a 
+          href="/" 
+          class="flex items-center gap-3 group flex-shrink-0"
+          transition:name="logo"
+        >
+          <div class="relative">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 via-primary-600 to-primary-700 flex items-center justify-center text-xl shadow-lg shadow-primary-500/30 group-hover:shadow-xl group-hover:shadow-primary-500/40 group-hover:scale-105 transition-all duration-300">
+              🧠
+            </div>
+            <div class="absolute -inset-1 bg-gradient-to-r from-primary-500/20 to-accent-cyan/20 rounded-xl blur opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          </div>
+          <span class="text-lg font-bold text-dark-100 hidden xs:block sm:block tracking-tight">
+            Cerebro
+          </span>
+        </a>
+
+        <!-- Desktop/Tablet/Mobile Navigation managed by React -->
+        <Navigation client:load showDashboardLink={showDashboardLink} currentPath={currentPath} transition:persist />
+      </div>
+
+      <!-- Right: User Menu -->
+      <div class="hidden md:block">
+        <UserMenu client:idle transition:persist />
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  /* Header specific styles if any */
+</style>

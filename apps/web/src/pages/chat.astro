@@ -1,0 +1,30 @@
+---
+/**
+ * Chat Page - Optimizada con componentes Astro
+ */
+import AppLayout from '../layouts/AppLayout.astro';
+import { ChatInterface } from '@views/chat';
+import PageHeader from '../components/ui/PageHeader.astro';
+---
+
+<AppLayout 
+  title="Chat con tu Cerebro - Mi Mente Online 🧠" 
+  description="Pregunta sobre tus notas y recibe respuestas basadas en tu conocimiento"
+  showSidebar={false}
+>
+  <!-- Page Header (Static - No JS) -->
+  <Fragment slot="header">
+    <PageHeader
+      title="Chat con tu Cerebro"
+      subtitle="Pregunta lo que quieras sobre el contenido que has procesado y guardado."
+      icon="🧠"
+    />
+  </Fragment>
+
+  <!-- Main Content (Interactive - needs JS immediately for chat) -->
+  <Fragment slot="main">
+    <div class="card overflow-hidden">
+      <ChatInterface client:idle />
+    </div>
+  </Fragment>
+</AppLayout>

@@ -1,0 +1,23 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import { ProfilePage } from '@views/profile';
+import PageHeader from '../components/ui/PageHeader.astro';
+---
+
+<AppLayout
+  title="Perfil - Mi Mente Online 🧠"
+  description="Gestiona tu perfil y cuenta"
+  showSidebar={false}
+>
+  <Fragment slot="header">
+    <PageHeader
+      title="Perfil"
+      subtitle="Gestiona tu cuenta, preferencias e integraciones."
+      icon="👤"
+    />
+  </Fragment>
+
+  <Fragment slot="main">
+    <ProfilePage client:only="react" />
+  </Fragment>
+</AppLayout>

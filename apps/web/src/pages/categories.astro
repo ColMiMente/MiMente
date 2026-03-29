@@ -1,0 +1,28 @@
+---
+/**
+ * Categories Page - Optimizada con componentes Astro
+ */
+import AppLayout from '../layouts/AppLayout.astro';
+import { CategoryManager } from '@views/categories';
+import PageHeader from '../components/ui/PageHeader.astro';
+---
+
+<AppLayout 
+  title="Categorías - Mi Mente Online 🧠" 
+  description="Gestiona tus categorías de conocimiento"
+  showSidebar={false}
+>
+  <!-- Page Header (Static - No JS) -->
+  <Fragment slot="header">
+    <PageHeader
+      title="Categorías"
+      subtitle="Organiza tu conocimiento en categorías jerárquicas para mejorar la búsqueda."
+      icon="📂"
+    />
+  </Fragment>
+
+  <!-- Main Content (Interactive - needs JS) -->
+  <Fragment slot="main">
+    <CategoryManager client:idle />
+  </Fragment>
+</AppLayout>

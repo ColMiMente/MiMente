@@ -1,0 +1,31 @@
+---
+import AppLayout from '../../layouts/AppLayout.astro';
+import { JobEditor } from '@views/jobs';
+import PageHeader from '../../components/ui/PageHeader.astro';
+
+const { id } = Astro.params;
+
+if (!id) {
+  return Astro.redirect('/jobs');
+}
+---
+
+<AppLayout 
+  title="Detalle del Video" 
+  showSidebar={false} 
+  fullWidth={true}
+  showStatusIndicator={false}
+>
+  <Fragment slot="header">
+    <PageHeader
+      title="Detalle del Video"
+      subtitle="Revisa el resumen generado y guarda el contenido en tu Notion."
+      icon="📄"
+      breadcrumbs={[{ label: "Cola", href: "/jobs" }]}
+    />
+  </Fragment>
+
+  <Fragment slot="main">
+    <JobEditor jobId={id} client:only="react" />
+  </Fragment>
+</AppLayout>

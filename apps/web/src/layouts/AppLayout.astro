@@ -1,0 +1,71 @@
+---
+import Layout from './Layout.astro';
+import Header from '../components/Header.astro';
+import { StatusIndicator } from '../components/StatusIndicator';
+import { AuthGuard } from '../views/auth/ui/AuthGuard';
+import { NotionRequiredGate } from '@views/settings';
+
+export interface Props {
+  title: string;
+  description?: string;
+  showStatusIndicator?: boolean;
+  fullWidth?: boolean;
+  showSidebar?: boolean;
+}
+
+const { 
+  title, 
+  description = '', 
+  showStatusIndicator = true,
+  fullWidth = false,
+  showSidebar = true
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+const hasHeader = Astro.slots.has('header');
+---
+
+<Layout title={title} description={description}>
+  <AuthGuard client:load transition:persist />
+  <NotionRequiredGate client:load />
+  <Header showDashboardLink={true} currentPath={currentPath} />
+  
+  <main 
+    class="min-h-screen pt-4 sm:pt-6 md:pt-8 pb-24 md:pb-8 px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16"
+  >
+    <div>
+      {hasHeader && (
+        <div transition:name="page-header">
+          <slot name="header" />
+        </div>
+      )}
+
+      <div class:list={[
+        "grid gap-8 lg:gap-8",
+        showSidebar ? "grid-cols-1 lg:grid-cols-[1fr_320px]" : "grid-cols-1"
+      ]}>
+        <div
+          transition:name="page-content"
+          class="space-y-12 md:space-y-8"
+        >
+          <slot name="main" />
+          <slot />
+        </div>
+
+        <aside
+          class:list={[
+            "flex flex-col gap-8 md:gap-6 lg:gap-8 lg:sticky lg:top-24 lg:self-start",
+            showSidebar ? "hidden lg:flex" : "hidden"
+          ]}
+          aria-hidden={!showSidebar}
+          transition:name="sidebar"
+        >
+          {showSidebar && showStatusIndicator && <StatusIndicator client:visible />}
+          {showSidebar && <slot name="sidebar" />}
+        </aside>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+
